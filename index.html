@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Kakoli Apu! ✨ (Taiyeeb's Mommy)</title>
+  <meta name="description" content="A special birthday surprise experience for Kakoli Apu with cake ceremony, memories, and blessings." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Floating Watermark Background (Soft opacity greetings) -->
+  <div class="watermark-bg" id="watermark-container"></div>
+
+  <!-- Ambient Floating Sparkle Particles -->
+  <div id="ambient-particles" class="watermark-bg"></div>
+
+  <!-- Top Progress Bar & Header -->
+  <header class="top-nav" id="top-nav" style="display: none;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="font-size: 20px;">🎁</span>
+      <span class="font-heading" style="font-weight: 700; font-size: 1.05rem; color: #705860;">
+        Kakoli Apu's Special Day ✨
+      </span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button class="btn-icon" id="top-replay-btn" title="Replay from start" style="width: 36px; height: 36px;">
+        <span style="font-size: 16px;">🔄</span>
+      </button>
+    </div>
+    <!-- Linear Progress Bar -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       SCREEN 0: Opening / Surprise Screen
+       ======================================================== -->
+  <section class="screen-container screen-active" id="screen-0" style="text-align: center;">
+    <div style="margin-bottom: 16px; font-size: 28px; animation: floatUp 3s ease-in-out infinite;">
+      ✨
+    </div>
+
+    <!-- Bouncing Gift Box -->
+    <div id="opening-gift-box" style="width: 140px; height: 140px; background: rgba(243, 236, 236, 0.85); border-radius: 9999px; margin: 0 auto 28px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 15px 30px rgba(112, 88, 96, 0.15); border: 2px solid #FFFFFF; cursor: pointer; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+      <!-- Lid -->
+      <div id="opening-gift-lid" style="width: 76px; height: 18px; background: #705860; border-radius: 6px 6px 2px 2px; position: relative; z-index: 2; transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+        <div style="width: 22px; height: 18px; border: 3px solid #705860; border-radius: 9999px; margin: -12px auto 0 auto; background: #FFF1D6;"></div>
+        <div style="width: 12px; height: 100%; background: #E8C878; margin: 0 auto;"></div>
+      </div>
+      <!-- Base -->
+      <div style="width: 64px; height: 56px; background: #705860; border-radius: 2px 2px 8px 8px; margin-top: -1px; position: relative; overflow: hidden; box-shadow: 0 8px 16px rgba(0,0,0,0.2);">
+        <div style="width: 12px; height: 100%; background: #E8C878; margin: 0 auto;"></div>
+        <div style="position: absolute; top: 45%; left: 0; right: 0; height: 10px; background: #E8C878;"></div>
+      </div>
+    </div>
+
+    <h1 class="font-heading" style="font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: #705860; margin-bottom: 12px;">
+      HI, Kakoli Apu...
+    </h1>
+
+    <p style="font-size: clamp(1.1rem, 2.5vw, 1.35rem); color: #4E4447; margin-bottom: 32px; max-width: 380px; line-height: 1.5;">
+    I’ve made something truly special for you for your birthday.
+    </p>
+
+    <button class="btn-primary" id="open-surprise-btn" style="font-size: 1.1rem; padding: 16px 36px;">
+      <span>Open Your Surprise</span>
+      <span style="font-size: 18px;">✨</span>
+    </button>
+
+    <p class="font-handwriting" style="font-size: 1.25rem; color: #705860; margin-top: 24px; opacity: 0.85;">
+      ✨ Turn on sound for the best experience ✨
+    </p>
+  </section>
+
+  <!-- ========================================================
+       SCREEN 1: Hero Birthday Section
+       ======================================================== -->
+  <section class="screen-container screen-hidden" id="screen-1" style="text-align: center;">
+    <div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: #F8D7E1; border-radius: 9999px; font-weight: 700; font-size: 0.85rem; color: #705860; margin-bottom: 20px; border: 1px solid rgba(112, 88, 96, 0.15);">
+      <span>🎂 23rd August • Special Day 🎂</span>
+    </div>
+
+    <!-- Main Photo with Golden Halo -->
+    <div style="position: relative; width: 230px; height: 230px; margin: 0 auto 24px auto;">
+      <div style="position: absolute; inset: -8px; background: linear-gradient(135deg, #E98BA3, #E8C878, #C9A7E8); border-radius: 9999px; filter: blur(10px); opacity: 0.45;"></div>
+      <div style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #E8C878; color: #3F3540; padding: 4px 14px; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 8px rgba(0,0,0,0.15); border: 2px solid #FFFFFF; z-index: 20;">
+        👑 Birthday Queen
+      </div>
+      <img src="images/apumain.jfif" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'" alt="Kakoli Apu" style="width: 100%; height: 100%; object-fit: cover; border-radius: 9999px; border: 5px solid #FFFFFF; box-shadow: 0 15px 35px rgba(112, 88, 96, 0.2); position: relative; z-index: 10;" />
+    </div>
+
+    <h2 class="font-handwriting" style="font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 700; color: #705860; line-height: 1.1; margin-bottom: 8px;">
+      Happy Birthday, Kakoli Apu!
+    </h2>
+
+    <p class="font-heading" style="font-size: 1.25rem; font-weight: 600; color: #675D49; margin-bottom: 12px;">
+      Taiyeeb's Lovely Mommy &amp; Our Sweetest Sister
+    </p>
+
+    <p style="font-size: 1rem; color: #4E4447; max-width: 480px; margin: 0 auto 32px auto; line-height: 1.6;">
+      "Today is all about celebrating your radiant smile, your endless care, and the warmth you bring into all of our lives."
+    </p>
+
+    <button class="btn-primary" id="hero-next-btn" style="padding: 14px 32px;">
+      <span>Next: Time for Cake! 🎂 ➜</span>
+    </button>
+  </section>
+
+  <!-- ========================================================
+       SCREEN 2: Interactive Cake Cutting Ceremony (BEFORE Pictures!)
+       ======================================================== -->
+  <section class="screen-container screen-hidden" id="screen-2" style="text-align: center;">
+    <div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: #FFF1D6; border-radius: 9999px; font-weight: 700; font-size: 0.85rem; color: #6B624D; margin-bottom: 16px; border: 1px solid #E8C878;">
+      <span>🎉 Birthday Cake Ceremony 🎂</span>
+    </div>
+
+    <h2 class="font-heading" style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: #705860; margin-bottom: 8px;">
+      Make a Wish &amp; Cut The Cake
+    </h2>
+
+    <p class="font-handwriting" id="cake-prompt" style="font-size: clamp(1.4rem, 3vw, 1.8rem); color: #675D49; margin-bottom: 20px; max-width: 520px;">
+      “Close your eyes, make your sweetest wish, and blow out the candles…”
+    </p>
+
+    <!-- Satisfying Interactive 3-Tier Cake with Knife -->
+    <div class="cake-stage">
+      <!-- Animated Knife -->
+      <div class="knife-element" id="knife-element">
+        <div class="knife-handle"></div>
+        <div class="knife-blade"></div>
+      </div>
+
+      <!-- Glowing Slice Line -->
+      <div class="slice-glow-line" id="slice-glow"></div>
+
+      <!-- Plate -->
+      <div class="cake-plate"></div>
+
+      <!-- Cake Split Halves -->
+      <div class="cake-body">
+        <!-- Left Half -->
+        <div class="cake-half left" id="cake-left">
+          <div class="tier-3">
+            <div class="frosting-drips">
+              <div class="frosting-drop" style="height: 16px;"></div>
+              <div class="frosting-drop" style="height: 8px;"></div>
+              <div class="frosting-drop" style="height: 18px;"></div>
+            </div>
+            <span style="position: absolute; top: 12px; left: 14px; font-size: 14px;">🍓</span>
+          </div>
+          <div class="tier-2">
+            <div class="frosting-drips" style="background: rgba(248, 215, 225, 0.9);">
+              <div class="frosting-drop" style="height: 14px; background: rgba(248, 215, 225, 0.9);"></div>
+              <div class="frosting-drop" style="height: 8px; background: rgba(248, 215, 225, 0.9);"></div>
+              <div class="frosting-drop" style="height: 16px; background: rgba(248, 215, 225, 0.9);"></div>
+            </div>
+          </div>
+          <div class="tier-1">
+            <div class="frosting-drips">
+              <div class="frosting-drop" style="height: 18px;"></div>
+              <div class="frosting-drop" style="height: 10px;"></div>
+              <div class="frosting-drop" style="height: 20px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Candles in Center -->
+        <div class="candles-row">
+          <div class="candle-item" title="Tap to blow out!">
+            <div class="flame"></div>
+            <div class="candle-stick"></div>
+          </div>
+          <div class="candle-item" title="Tap to blow out!">
+            <div class="flame"></div>
+            <div class="candle-stick" style="background: repeating-linear-gradient(45deg, #E8C878, #E8C878 4px, #FFFFFF 4px, #FFFFFF 8px);"></div>
+          </div>
+          <div class="candle-item" title="Tap to blow out!">
+            <div class="flame"></div>
+            <div class="candle-stick" style="background: repeating-linear-gradient(45deg, #C9A7E8, #C9A7E8 4px, #FFFFFF 4px, #FFFFFF 8px);"></div>
+          </div>
+        </div>
+
+        <!-- Right Half -->
+        <div class="cake-half right" id="cake-right">
+          <div class="tier-3">
+            <div class="frosting-drips">
+              <div class="frosting-drop" style="height: 18px;"></div>
+              <div class="frosting-drop" style="height: 8px;"></div>
+              <div class="frosting-drop" style="height: 16px;"></div>
+            </div>
+            <span style="position: absolute; top: 12px; right: 14px; font-size: 14px;">🍓</span>
+          </div>
+          <div class="tier-2">
+            <div class="frosting-drips" style="background: rgba(248, 215, 225, 0.9);">
+              <div class="frosting-drop" style="height: 16px; background: rgba(248, 215, 225, 0.9);"></div>
+              <div class="frosting-drop" style="height: 8px; background: rgba(248, 215, 225, 0.9);"></div>
+              <div class="frosting-drop" style="height: 14px; background: rgba(248, 215, 225, 0.9);"></div>
+            </div>
+          </div>
+          <div class="tier-1">
+            <div class="frosting-drips">
+              <div class="frosting-drop" style="height: 20px;"></div>
+              <div class="frosting-drop" style="height: 10px;"></div>
+              <div class="frosting-drop" style="height: 18px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cake Actions -->
+    <div style="display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 24px; flex-wrap: wrap;">
+      <button class="btn-secondary" id="blow-candles-btn">
+        <span>💨 Blow Out Candles</span>
+      </button>
+
+      <button class="btn-primary" id="cut-cake-btn" style="display: none; padding: 14px 32px;">
+        <span>Cut The Cake 🔪🎂</span>
+      </button>
+    </div>
+
+    <!-- Celebration Banner after Cut -->
+    <div id="cake-celebration-banner" style="display: none; margin-top: 28px; animation: fadeInStep 0.6s ease forwards;">
+      <div style="padding: 16px 24px; background: #FFFFFF; border-radius: 20px; border: 2px solid #F8D7E1; box-shadow: 0 10px 25px rgba(112,88,96,0.1); max-width: 440px; margin: 0 auto 20px auto;">
+        <h3 class="font-heading" style="color: #705860; font-size: 1.4rem; font-weight: 800; margin-bottom: 4px;">
+          🎉 HAPPY BIRTHDAY Kakoli Apu! 🎉
+        </h3>
+        <p class="font-handwriting" style="font-size: 1.35rem; color: #675D49;">
+          "May every little wish in your heart come true."
+        </p>
+      </div>
+
+      <button class="btn-primary" id="cake-next-btn">
+        <span>Next: Little Memories 📸 ➜</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SCREEN 3: Photo Memory Section (Scrapbook Polaroids)
+       ======================================================== -->
+  <section class="screen-container screen-hidden" id="screen-3">
+    <div style="text-align: center; margin-bottom: 36px;">
+      <div style="display: inline-block; padding: 6px 16px; background: #FFF1D6; border-radius: 9999px; font-weight: 700; font-size: 0.85rem; color: #6B624D; margin-bottom: 12px; border: 1px solid #E8C878;">
+        Memory Scrapbook 📸
+      </div>
+      <h2 class="font-heading" style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: #705860; margin-bottom: 8px;">
+        Little Moments, Big Memories
+      </h2>
+      <p class="font-handwriting" style="font-size: 1.5rem; color: #675D49;">
+        “Some moments are too beautiful to stay only in our gallery.”
+      </p>
+    </div>
+
+    <!-- Polaroid Scrapbook Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; width: 100%; margin-bottom: 40px;">
+      <!-- Polaroid 1 -->
+      <div class="polaroid-card" style="transform: rotate(-3deg);">
+        <div style="aspect-ratio: 1/1; width: 100%; background: #F3ECEC; border-radius: 4px; overflow: hidden; margin-bottom: 12px;">
+          <img src="images/apusmile.jpg" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'" alt="Kakoli Apu" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <p class="font-handwriting polaroid-caption" style="text-align: center; font-size: 1.45rem; color: #3F3540; font-weight: 700;">
+          Kakoli Apu's sweet smile ✨
+        </p>
+      </div>
+
+      <!-- Polaroid 2 (Taiyeeb & Apu) -->
+      <div class="polaroid-card" style="transform: rotate(4deg);">
+        <div style="aspect-ratio: 1/1; width: 100%; background: #F3ECEC; border-radius: 4px; overflow: hidden; margin-bottom: 12px;">
+          <img src="images/apu&babu.jpg" onerror="this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80'" alt="Taiyeeb Babu and Apu" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <p class="font-handwriting polaroid-caption" style="text-align: center; font-size: 1.45rem; color: #3F3540; font-weight: 700;">
+          Taiyeeb's Mommy love 💖
+        </p>
+      </div>
+
+      <!-- Polaroid 3 (Sister Bond) -->
+      <div class="polaroid-card" style="transform: rotate(-2deg);">
+        <div style="aspect-ratio: 1/1; width: 100%; background: #F3ECEC; border-radius: 4px; overflow: hidden; margin-bottom: 12px;">
+          <img src="images/allsister.jpg" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80'" alt="Sister Bond" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <p class="font-handwriting polaroid-caption" style="text-align: center; font-size: 1.45rem; color: #3F3540; font-weight: 700;">
+          Sisters &amp; Best Friends 👯‍♀️
+        </p>
+      </div>
+
+      <!-- Polaroid 4 (Family) -->
+      <div class="polaroid-card" style="transform: rotate(3deg);">
+        <div style="aspect-ratio: 1/1; width: 100%; background: #F3ECEC; border-radius: 4px; overflow: hidden; margin-bottom: 12px;">
+          <img src="images/family.jfif" onerror="this.src='https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80'" alt="Family Together" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <p class="font-handwriting polaroid-caption" style="text-align: center; font-size: 1.45rem; color: #3F3540; font-weight: 700;">
+          Our warm family crew 🏡❤️
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <button class="btn-primary" id="memories-next-btn">
+        <span>Next: The Little World Around You ➜</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SCREEN 4: People Who Make Life Special
+       ======================================================== -->
+  <section class="screen-container screen-hidden" id="screen-4">
+    <div style="text-align: center; margin-bottom: 36px;">
+      <div style="display: inline-block; padding: 6px 16px; background: #EED7FF; border-radius: 9999px; font-weight: 700; font-size: 0.85rem; color: #735690; margin-bottom: 12px; border: 1px solid rgba(112, 88, 96, 0.15);">
+        The People We Love ❤️
+      </div>
+      <h2 class="font-heading" style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: #705860; margin-bottom: 8px;">
+        The Little World Around You
+      </h2>
+      <p style="font-size: 1.05rem; color: #4E4447; max-width: 480px; margin: 0 auto;">
+        The special hearts whose universe revolves around your laughter and love.
+      </p>
+    </div>
+
+    <!-- 3 Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; width: 100%; margin-bottom: 40px;">
+      <!-- Card 1: Kakoli Apu -->
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 28px 20px; box-shadow: 0 15px 35px rgba(112,88,96,0.08); border: 1px solid #F8D7E1; text-align: center; display: flex; flex-direction: column; align-items: center;">
+        <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; background: #FFF1D6; color: #6B624D; padding: 4px 12px; border-radius: 9999px; border: 1px solid #E8C878; margin-bottom: 16px;">
+          The Birthday Star 👑
+        </span>
+        <div style="width: 110px; height: 110px; border-radius: 9999px; border: 4px solid #F8D7E1; overflow: hidden; margin-bottom: 14px; box-shadow: 0 8px 16px rgba(0,0,0,0.1);">
+          <img src="images/apumain.jfif" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'" alt="Kakoli Apu" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <h3 class="font-heading" style="font-size: 1.45rem; font-weight: 800; color: #705860; margin-bottom: 2px;">
+          Kakoli Apu
+        </h3>
+        <p style="font-size: 0.85rem; font-weight: 600; color: #E98BA3; text-transform: uppercase; margin-bottom: 12px;">
+          Taiyeeb's Mommy
+        </p>
+        <p class="font-handwriting" style="font-size: 1.35rem; color: #3F3540; line-height: 1.3; margin-bottom: 12px;">
+          "Grace in her heart, kindness in her soul."
+        </p>
+        <p style="font-size: 0.9rem; color: #4E4447; line-height: 1.5;">
+          The caring heart of our family who fills every room with warmth and joyful comfort.
+        </p>
+      </div>
+
+      <!-- Card 2: Taiyeeb (Babu) -->
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 28px 20px; box-shadow: 0 15px 35px rgba(112,88,96,0.08); border: 1px solid #F8D7E1; text-align: center; display: flex; flex-direction: column; align-items: center;">
+        <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; background: #FFF7E6; color: #E8C878; padding: 4px 12px; border-radius: 9999px; border: 1px solid #E8C878; margin-bottom: 16px;">
+          Little Happiness 🧸
+        </span>
+        <div style="width: 110px; height: 110px; border-radius: 9999px; border: 4px solid #FFF1D6; overflow: hidden; margin-bottom: 14px; box-shadow: 0 8px 16px rgba(0,0,0,0.1);">
+          <img src="images/babu.jfif" onerror="this.src='https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=80'" alt="Taiyeeb Babu" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <h3 class="font-heading" style="font-size: 1.45rem; font-weight: 800; color: #705860; margin-bottom: 2px;">
+          Taiyeeb (Babu)
+        </h3>
+        <p style="font-size: 0.85rem; font-weight: 600; color: #E8C878; text-transform: uppercase; margin-bottom: 12px;">
+          Mommy's World
+        </p>
+        <p class="font-handwriting" style="font-size: 1.35rem; color: #3F3540; line-height: 1.3; margin-bottom: 12px;">
+          "Tiny footsteps bringing the biggest smiles."
+        </p>
+        <p style="font-size: 0.9rem; color: #4E4447; line-height: 1.5;">
+          The sweetest little soul who lights up your eyes every single day with giggles and hugs.
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <button class="btn-primary" id="people-next-btn">
+        <span>Next: A Special Letter For You 💌 ➜</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SCREEN 5: Personal Handwritten Message Section
+       ======================================================== -->
+  <section class="screen-container screen-hidden" id="screen-5">
+    <div style="text-align: center; margin-bottom: 32px;">
+      <div style="display: inline-block; padding: 6px 16px; background: #F8D7E1; border-radius: 9999px; font-weight: 700; font-size: 0.85rem; color: #705860; margin-bottom: 12px; border: 1px solid rgba(112, 88, 96, 0.15);">
+        From The Bottom of My Heart 💌
+      </div>
+      <h2 class="font-heading" style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: #705860; margin-bottom: 8px;">
+        A Little Message For You
+      </h2>
+    </div>
+
+    <!-- Handwritten Stationery Card -->
+    <div class="stationery-card" style="max-width: 720px; width: 100%; margin: 0 auto 36px auto;">
+      <!-- Wax Stamp Seal in Corner -->
+      <div style="position: absolute; top: 24px; right: 24px; width: 56px; height: 56px; border-radius: 9999px; background: linear-gradient(135deg, #E98BA3, #705860); display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 22px; box-shadow: 0 8px 16px rgba(112,88,96,0.25); border: 2px dashed #FFF1D6; transform: rotate(10deg);">
+        ❤️
+      </div>
+
+      <div style="position: relative; z-index: 10;">
+        <h3 class="font-handwriting" style="font-size: 2.4rem; color: #705860; font-weight: 700; margin-bottom: 20px;">
+          Dear Kakoli Apu,
+        </h3>
+
+        <div id="letter-text-content" class="font-handwriting" style="font-size: clamp(1.45rem, 3.2vw, 1.85rem); color: #3F3540; line-height: 1.7; white-space: pre-line;">
+Happy Birthday, Apu! 🌸❤️
+
+শুরুতেই একটা কথা বলে নিই—আপনার আইডি থেকে কিছু ছবি নেওয়ার জন্য আগে থেকেই ক্ষমা চেয়ে নিচ্ছি। ছোট হয়ে কিছু বলার মতো যোগ্যতা আছে কি না জানি না, তবুও আজ আপনার জন্মদিনে মনের কথাগুলো একটু বলতে ইচ্ছে হলো।
+
+আজ ২৩শে আগস্ট, আপনার জন্মদিন। এই বিশেষ দিনে মন থেকে দোয়া করি, আপনার সামনের প্রতিটা দিন যেন আরও সুন্দর, শান্তিময় আর আনন্দে ভরে ওঠে। আপনাকে যতটুকু দেখেছি, যতটুকু কথা বলেছি, তাতে যতটুকু বুঝেছি—আপনি সত্যিই অনেক ভালো মনের একজন মানুষ। আপনার ভেতরের মায়া, আন্তরিকতা আর আপন করে নেওয়ার গুণটা সত্যিই অনেক সুন্দর।
+
+আপনি শুধু একজন ভালো মানুষই নন, আপনি আপনার পরিবারের জন্য ভালোবাসা, শান্তি আর আনন্দের একটা বড় কারণ। বিশেষ করে Taiyeeb-এর জন্য আপনার ভালোবাসা আর যত্ন সত্যিই অনেক সুন্দর। ❤️
+
+জীবনের প্রতিটা মুহূর্তে যেন আপনার মুখের এই হাসিটা অটুট থাকে। পরিবারকে নিয়ে সবসময় ভালো থাকেন, সুখে থাকেন, আর আপনার মনের ছোট-বড় প্রতিটা ইচ্ছা যেন একদিন সুন্দরভাবে পূরণ হয়—এই দোয়াই করি।
+
+আল্লাহ আপনার জীবনে অফুরন্ত সুখ, শান্তি, সুস্বাস্থ্য আর ভালোবাসা দান করুন। আপনার আগামী দিনগুলো যেন আজকের চেয়েও সুন্দর হয়, আর প্রতিটা সকাল যেন নতুন কোনো আনন্দের খবর নিয়ে আসে। 🌸
+
+Happy Birthday once again, Apu! 🎂❤️
+সবসময় হাসিখুশি থাকবেন, পরিবারের সবাইকে নিয়ে ভালো থাকবেন।
+আপনার জন্য রইলো অনেক অনেক দোয়া, শ্রদ্ধা আর আন্তরিক শুভকামনা। ❤️
+        </div>
+
+        <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #E8D5DA; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-secondary" id="play-letter-chime-btn" style="padding: 8px 16px; font-size: 0.85rem;">
+              <span>🎵 Play Melody Chime</span>
+            </button>
+            <button class="btn-secondary" id="copy-letter-btn" style="padding: 8px 16px; font-size: 0.85rem;">
+              <span>Copy Letter 📋</span>
+            </button>
+          </div>
+          <span style="font-size: 0.85rem; color: #807477; font-weight: 600;">
+            Made with eternal love ✨
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <button class="btn-primary" id="letter-next-btn">
+        <span>Next: Final Birthday Blessings 🎁 ➜</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SCREEN 6: Final Photo Spotlight & Blessings
+       ======================================================== -->
+  <section class="screen-container screen-hidden" id="screen-6" style="text-align: center;">
+    <!-- Final Photo Spotlight -->
+    <div style="position: relative; width: 220px; height: 280px; margin: 0 auto 24px auto;">
+      <div style="position: absolute; inset: -10px; background: linear-gradient(135deg, #E98BA3, #E8C878, #C9A7E8); border-radius: 28px; filter: blur(14px); opacity: 0.5;"></div>
+      <img src="images/final.jpg" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80'" alt="Kakoli Apu Final Spotlight" style="width: 100%; height: 100%; object-fit: cover; border-radius: 24px; border: 4px solid #FFFFFF; box-shadow: 0 20px 45px rgba(112,88,96,0.25); position: relative; z-index: 10;" />
+    </div>
+
+    <h3 class="font-handwriting" style="font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 700; color: #705860; margin-bottom: 6px;">
+      You deserve beautiful days.
+    </h3>
+    <p style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #807477; margin-bottom: 24px;">
+      ✨ 23rd August • Happy Birthday Kakoli Apu ✨
+    </p>
+
+    <!-- Emotional Bengali Blessing Box -->
+      <div style="height: 1px; background: #F8D7E1; width: 60%; margin: 16px auto;"></div>
+      <p style="font-size: 0.95rem; color: #4E4447; line-height: 1.6;">
+        May this year bring you immense health, peaceful family moments, and countless reasons to smile every single day.
+      </p>
+    </div>
+
+    <!-- Wish Jar Guestbook -->
+    <div style="background: #FFFFFF; border: 1px solid #F8D7E1; border-radius: 24px; padding: 24px; max-width: 620px; width: 100%; margin: 0 auto 36px auto; text-align: left; box-shadow: 0 10px 25px rgba(112,88,96,0.06);">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+        <span style="font-size: 20px;">🍯</span>
+        <h4 class="font-heading" style="font-size: 1.2rem; font-weight: 700; color: #705860;">
+          The Birthday Wish Jar
+        </h4>
+      </div>
+
+      <div id="wishes-list-container" style="max-height: 200px; overflow-y: auto; margin-bottom: 16px; padding-right: 4px;"></div>
+
+      <form id="wish-form" style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <input type="text" id="wish-name-input" placeholder="Your name..." style="flex: 1; min-width: 140px; padding: 10px 14px; border-radius: 12px; border: 1px solid #D1C3C6; font-size: 0.9rem; outline: none; background: #F9F2F2;" />
+          <input type="text" id="wish-text-input" placeholder="Write a sweet wish for Apu..." required style="flex: 2; min-width: 200px; padding: 10px 14px; border-radius: 12px; border: 1px solid #D1C3C6; font-size: 0.9rem; outline: none; background: #F9F2F2;" />
+        </div>
+        <button type="submit" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem; align-self: flex-end;">
+          <span>Drop Wish in Jar 🍯</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Replay Button -->
+    <div style="text-align: center;">
+      <button class="btn-primary" id="final-replay-btn" onclick="goToStep(0)" style="padding: 14px 36px;">
+        <span>Please apu reply diyen kmn hoise🥹</span>
+      </button>
+    </div>
+
+    <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #F8D7E1; font-size: 0.85rem; color: #807477;">
+      Made with ❤️ just for Kakoli Apu • 2026 Digital Surprise
+    </footer>
+  </section>
+
+  <!-- ========================================================
+       Floating Audio Player Button
+       ======================================================== -->
+  <div class="floating-music-btn" id="floating-music-toggle" title="Play / Pause Birthday Music">
+    <div style="display: flex; gap: 2px; align-items: flex-end; height: 16px;">
+      <span class="equalizer-bar"></span>
+      <span class="equalizer-bar" style="animation-delay: 0.2s;"></span>
+      <span class="equalizer-bar" style="animation-delay: 0.4s;"></span>
+    </div>
+    <span class="font-heading" id="music-btn-text" style="font-size: 0.8rem; font-weight: 700; color: #705860;">
+      Play Music 🔊
+    </span>
+  </div>
+
+  <!-- ========================================================
+       Bottom Stepper Navigation Bar (Mobile Responsive)
+       ======================================================== -->
+  <nav class="bottom-step-nav" id="bottom-nav" style="display: none;">
+    <button class="btn-secondary" id="bottom-back-btn" style="padding: 10px 18px; font-size: 0.9rem;">
+      <span>⬅ Back</span>
+    </button>
+
+    <div class="step-indicator-dots">
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+    </div>
+
+    <button class="btn-primary" id="bottom-next-btn" style="padding: 10px 20px; font-size: 0.9rem;">
+      <span>Next Step ➜</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================
+       Modal Lightbox for Photo Zoom
+       ======================================================== -->
+  <div class="modal-backdrop" id="photo-modal">
+    <div class="modal-content">
+      <div style="position: relative; max-height: 65vh; overflow: hidden; background: #000;">
+        <img id="modal-img" src="" alt="Zoomed Photo" style="width: 100%; height: 100%; object-fit: contain; max-height: 65vh;" />
+        <button id="modal-close-btn" style="position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 9999px; background: rgba(255,255,255,0.85); border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #3F3540;">
+          ✕
+        </button>
+      </div>
+      <div style="padding: 20px; background: #FFF7F5; text-align: center;">
+        <p class="font-handwriting" id="modal-caption" style="font-size: 1.6rem; color: #705860; font-weight: 700;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script type="module" src="/js/script.js"></script>
+</body>
+</html>

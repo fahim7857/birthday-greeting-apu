@@ -1,0 +1,6 @@
+{
+  "name": "Apu's Birthday Surprise",
+  "description": "An interactive digital birthday surprise experience with memory scrapbook, personal letter, interactive cake cutting ceremony, and musical celebration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
